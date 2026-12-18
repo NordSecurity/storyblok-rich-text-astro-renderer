@@ -1,13 +1,11 @@
 ---
-import { storyblokEditable, type SbBlokData as Blok } from "@storyblok/astro";
+import type { StoryblokBlockComponentProps } from "@storyblok/astro";
 import Button, { type Props as ButtonProps } from "../components/Button.astro";
 
-export type Props = {
-  blok: Blok & ButtonProps;
-};
+export type Props = StoryblokBlockComponentProps<ButtonProps>;
 
-const { blok } = Astro.props;
-const { title } = blok;
+const { block, editable } = Astro.props;
+const { title } = block;
 ---
 
-<Button {title} {...storyblokEditable(blok)} />
+<Button {title} {...editable} />

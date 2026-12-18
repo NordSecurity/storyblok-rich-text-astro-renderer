@@ -1,7 +1,7 @@
 ---
 import type { RichTextType } from "storyblok-rich-text-astro-renderer";
 import Layout from "../layouts/Layout.astro";
-import StoryblokComponent from "@storyblok/astro/StoryblokComponent.astro";
+import { StoryblokBlock } from "../storyblok";
 
 const richTextFromStoryblok: RichTextType = {
   type: "doc",
@@ -750,7 +750,7 @@ const story = {
 
 <Layout title="Welcome to Astro.">
   <main>
-    <StoryblokComponent blok={story.content} />
+    <StoryblokBlock block={story.content} />
   </main>
 </Layout>
 
