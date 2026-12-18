@@ -1,9 +1,9 @@
 ---
 import { type RichTextType } from "storyblok-rich-text-astro-renderer";
+import type { StoryblokBlockComponentProps } from "@storyblok/astro";
 import RichTextRenderer from "storyblok-rich-text-astro-renderer/RichTextRenderer.astro";
-import { storyblokEditable } from "@storyblok/astro";
 import Link from "../components/Link.astro";
-import StoryblokComponent from "@storyblok/astro/StoryblokComponent.astro";
+import { StoryblokBlock } from "../storyblok";
 import Text from "../components/Text.astro";
 import BulletList from "../components/BulletList.astro";
 import Blockquote from "../components/Blockquote.astro";
@@ -14,14 +14,12 @@ import Heading from "../components/Heading.astro";
 import { Code } from "astro:components";
 import Table from "../components/Table.astro";
 
-export interface Props {
-  blok: {
-    text: RichTextType;
-  };
-}
+export type Props = StoryblokBlockComponentProps<{
+  text: RichTextType;
+}>;
 
-const { blok } = Astro.props;
-const { text } = blok;
+const { block, editable } = Astro.props;
+const { text } = block;
 ---
 
 <RichTextRenderer
@@ -105,9 +103,9 @@ const { text } = blok;
   }}
   resolver={(blok) => {
     return {
-      component: StoryblokComponent,
-      props: { blok },
+      component: StoryblokBlock,
+      props: { block: blok },
     };
   }}
-  {...storyblokEditable(blok)}
+  {...editable}
 />

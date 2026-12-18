@@ -12,7 +12,7 @@
     "try": "npm run build & npm run preview"
   },
   "dependencies": {
-    "@storyblok/astro": "^10.3.1",
+    "@storyblok/astro": "^11.1.1",
     "astro": "^7.5.1"
   },
   "stackblitz": {
