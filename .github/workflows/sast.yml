@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   sast:
-    uses: NordSecurity/security-scanner-workflows/.github/workflows/sast.yml@dde62afa642639d9a0cd6b376d39726c57455894
+    uses: NordSecurity/security-scanner-workflows/.github/workflows/sast.yml@3ed90b04a64e7b2eb7f47efd139f529f99ebe341
     secrets:
       SAST_URL: ${{ secrets.SAST_URL }}
       SAST_USERNAME: ${{ secrets.SAST_USERNAME }}
